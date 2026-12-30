@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, jsonify, redirect, url_for
 import requests
 import json
+import re
 from datetime import datetime
 import os
 
@@ -367,7 +368,7 @@ def handle_action():
         if action not in action_titles:
             return jsonify({'error': 'Invalid action'}), 400
         
-        userID = 'QF7ZMKH4ECXD3PIMIFLILEZOKKLIRPOY'
+        userID = 'QF7ZMKH4ECXD3PIMIFLILEZOKKLIRPOY' # Overdime1 tenancy 
         
         # API payload with ALL fields including area and location
         api_data = {
@@ -459,10 +460,10 @@ def handle_consumable_request():
             }), 400
 
         # Validate contact number format
-        if not contact_number or len(contact_number) < 7:
+        if not re.fullmatch(r'0[0-9]{9}', contact_number):
             return jsonify({
                 'success': False,
-                'error': 'Please provide a valid contact number (minimum 7 digits)'
+                'error': 'Contact number must be 10 digits and start with 0'
             }), 400
 
         print('=' * 60)
@@ -576,10 +577,10 @@ def handle_userT_request():
             }), 400
 
         # Validate contact number format
-        if not contact_number or len(contact_number) < 7:
+        if not re.fullmatch(r'0[0-9]{9}', contact_number):
             return jsonify({
                 'success': False,
-                'error': 'Please provide a valid contact number (minimum 7 digits)'
+                'error': 'Contact number must be 10 digits and start with 0'
             }), 400
 
         print('=' * 60)
@@ -694,10 +695,10 @@ def handle_ots_request():
             }), 400
 
         # Validate contact number format
-        if not contact_number or len(contact_number) < 7:
+        if not re.fullmatch(r'0[0-9]{9}', contact_number):
             return jsonify({
                 'success': False,
-                'error': 'Please provide a valid contact number (minimum 7 digits)'
+                'error': 'Contact number must be 10 digits and start with 0'
             }), 400
 
         print('=' * 60)
@@ -810,10 +811,10 @@ def handle_repair_request():
             }), 400
 
         # Validate contact number format
-        if not contact_number or len(contact_number) < 7:
+        if not re.fullmatch(r'0[0-9]{9}', contact_number):
             return jsonify({
                 'success': False,
-                'error': 'Please provide a valid contact number (minimum 7 digits)'
+                'error': 'Contact number must be 10 digits and start with 0'
             }), 400
 
         print('=' * 60)
