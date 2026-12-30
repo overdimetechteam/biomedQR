@@ -306,6 +306,14 @@ def create_datatable_record(record_payload):
         print(f"Datatable Network error: {str(e)}")
         return None
 
+def get_contact_number_error(contact_number):
+    """Return an error message, or None if the contact number is valid"""
+    if not contact_number.startswith('0'):
+        return 'Contact number must start with 0'
+    if not re.fullmatch(r'[0-9]{10}', contact_number):
+        return 'Contact number must contain exactly 10 digits'
+    return None
+
 @app.route('/')
 def index():
     """Main page - QR generator"""
@@ -460,10 +468,11 @@ def handle_consumable_request():
             }), 400
 
         # Validate contact number format
-        if not re.fullmatch(r'0[0-9]{9}', contact_number):
+        contact_error = get_contact_number_error(contact_number)
+        if contact_error:
             return jsonify({
                 'success': False,
-                'error': 'Contact number must be 10 digits and start with 0'
+                'error': contact_error
             }), 400
 
         print('=' * 60)
@@ -577,10 +586,11 @@ def handle_userT_request():
             }), 400
 
         # Validate contact number format
-        if not re.fullmatch(r'0[0-9]{9}', contact_number):
+        contact_error = get_contact_number_error(contact_number)
+        if contact_error:
             return jsonify({
                 'success': False,
-                'error': 'Contact number must be 10 digits and start with 0'
+                'error': contact_error
             }), 400
 
         print('=' * 60)
@@ -695,10 +705,11 @@ def handle_ots_request():
             }), 400
 
         # Validate contact number format
-        if not re.fullmatch(r'0[0-9]{9}', contact_number):
+        contact_error = get_contact_number_error(contact_number)
+        if contact_error:
             return jsonify({
                 'success': False,
-                'error': 'Contact number must be 10 digits and start with 0'
+                'error': contact_error
             }), 400
 
         print('=' * 60)
@@ -811,10 +822,11 @@ def handle_repair_request():
             }), 400
 
         # Validate contact number format
-        if not re.fullmatch(r'0[0-9]{9}', contact_number):
+        contact_error = get_contact_number_error(contact_number)
+        if contact_error:
             return jsonify({
                 'success': False,
-                'error': 'Contact number must be 10 digits and start with 0'
+                'error': contact_error
             }), 400
 
         print('=' * 60)
